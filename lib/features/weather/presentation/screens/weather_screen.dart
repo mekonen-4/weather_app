@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../widgets/app_header.dart';
+import '../widgets/bottom_nav_bar.dart';
 
 class WeatherScreen extends StatelessWidget {
   const WeatherScreen({super.key});
@@ -23,6 +24,8 @@ class WeatherScreen extends StatelessWidget {
                   // Handle calendar open
                 },
               ),
+              const Spacer(),
+              const BottomNavBar(),
             ],
           ),
         ),
