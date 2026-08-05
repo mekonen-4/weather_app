@@ -8,25 +8,39 @@ class WeatherScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF1E1F29),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0),
-          child: Column(
-            children: [
-              AppHeader(
-                city: 'Mumbai',
-                country: 'India',
-                onMenuPressed: () {
-                  // Handle menu open
-                },
-                onCalendarPressed: () {
-                  // Handle calendar open
-                },
-              ),
-              const Spacer(),
-              const BottomNavBar(),
-            ],
+      body: Container(
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/weather_background.png'),
+            fit: BoxFit.cover,
+            alignment: Alignment.center,
+          ),
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16.0, 18.0, 16.0, 18.0),
+            child: Column(
+              children: [
+                AppHeader(
+                  city: 'Mumbai',
+                  country: 'India',
+                  onMenuPressed: () {
+                    // Handle menu open
+                  },
+                  onCalendarPressed: () {
+                    // Handle calendar open
+                  },
+                ),
+                const SizedBox(height: 40),
+                Expanded(
+                  child: Container(
+                    width: double.infinity,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                const BottomNavBar(),
+              ],
+            ),
           ),
         ),
       ),
