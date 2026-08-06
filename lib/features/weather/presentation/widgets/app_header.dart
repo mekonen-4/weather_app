@@ -25,6 +25,9 @@ class AppHeader extends StatelessWidget {
           children: [
             IconButton(
               onPressed: onMenuPressed,
+              hoverColor: Colors.white.withOpacity(0.1),
+              splashColor: Colors.white.withOpacity(0.2),
+              highlightColor: Colors.transparent,
               icon: const Icon(
                 Icons.notes_rounded, // Matches the two-line menu style
                 color: AppColors.textPrimary,
@@ -34,6 +37,9 @@ class AppHeader extends StatelessWidget {
             ),
             IconButton(
               onPressed: onCalendarPressed,
+              hoverColor: Colors.white.withOpacity(0.1),
+              splashColor: Colors.white.withOpacity(0.2),
+              highlightColor: Colors.transparent,
               icon: const Icon(
                 Icons.calendar_month_outlined,
                 color: AppColors.textPrimary,

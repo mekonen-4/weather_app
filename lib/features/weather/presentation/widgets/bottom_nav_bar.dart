@@ -15,14 +15,14 @@ class BottomNavBar extends StatelessWidget {
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
+        children: const [
           _NavItem(
             icon: Icons.home_rounded,
             isActive: true,
           ),
           _NavItem(icon: Icons.search_rounded),
           _NavItem(icon: Icons.notifications_none_rounded),
-          _NavItem(icon: Icons.menu_book_rounded),
+          _NavItem(icon: Icons.map_outlined),
         ],
       ),
     );
@@ -41,14 +41,24 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: Center(
-        child: Container(
-          width: 56,
-          height: 50,
-          decoration: BoxDecoration(
-            color: isActive ? const Color(0xFF2E3D66) : Colors.transparent,
-            borderRadius: BorderRadius.circular(16),
-          ),
+      child: IconButton(
+        onPressed: () {}, // Enables built-in hover and splash
+        hoverColor: Colors.white.withOpacity(0.1),
+        splashColor: Colors.white.withOpacity(0.2),
+        highlightColor: Colors.transparent,
+        icon: Container(
+          decoration: isActive
+              ? BoxDecoration(
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.white.withOpacity(0.4),
+                      blurRadius: 16.0,
+                      spreadRadius: 2.0,
+                    ),
+                  ],
+                )
+              : null,
           child: Icon(
             icon,
             color: isActive ? Colors.white : const Color(0xFF8D97AA),
